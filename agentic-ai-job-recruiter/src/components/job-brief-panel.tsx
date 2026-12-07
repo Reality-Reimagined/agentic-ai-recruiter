@@ -1,0 +1,6 @@
+"use client";
+import { ExternalLink, FileSearch, ChevronDown } from "lucide-react";
+import type { JobBrief } from "@/lib/types";
+export function JobBriefPanel({ brief, compact = false }: { brief: JobBrief; compact?: boolean }) {
+  return <details className={`shared-job-brief ${compact ? "compact" : ""}`}><summary><span className="job-brief-icon"><FileSearch size={17}/></span><span><strong>Based on this exact role</strong><small>{brief.title} · {brief.company}</small></span><span className="brief-count">{brief.requirements.length} priorities</span><ChevronDown size={14}/></summary><div className="job-brief-body"><p>The resume, cover letter, and interview questions use these details from the selected posting—not a generic role template.</p><ol>{brief.requirements.map(requirement => <li key={requirement.id}><span>{requirement.kind === "qualification" ? "Requirement" : "Responsibility"}</span><p>{requirement.text}</p></li>)}</ol>{brief.notes.map((note, i) => <p className="brief-warning" key={i}>{note}</p>)}{brief.sourceUrl.startsWith("https://") && <a className="text-link" href={brief.sourceUrl} target="_blank" rel="noreferrer">Read the source posting<ExternalLink size={12}/></a>}</div></details>;
+}
